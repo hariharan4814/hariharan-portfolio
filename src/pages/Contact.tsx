@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, Linkedin, MessageCircle, Instagram, Send, ArrowRight, MapPin } from "lucide-react";
+import { Mail, Phone, Linkedin, MessageCircle, Send, ArrowRight, MapPin } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,7 +48,6 @@ const Contact = () => {
     { icon: Mail, label: "Email", value: "hariharan4814@gmail.com", href: "mailto:hariharan4814@gmail.com", color: "from-violet-500 to-indigo-600" },
     { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/hariharan4814", href: "https://linkedin.com/in/hariharan4814", color: "from-sky-500 to-blue-600" },
     { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: "https://wa.me/919940099083", color: "from-green-400 to-emerald-600" },
-    { icon: Instagram, label: "Instagram", value: "@sanjeeev.b", href: "https://www.instagram.com/sanjeeev.b/", color: "from-pink-400 to-rose-500" },
     { icon: MapPin, label: "Location", value: "Coimbatore, Tamil Nadu", href: "#", color: "from-amber-400 to-orange-500" },
   ];
 

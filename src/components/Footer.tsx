@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
-import { Linkedin, Github, Instagram, MessageCircle, ArrowUp, Heart } from "lucide-react";
+import { Linkedin, Github, MessageCircle, ArrowUp, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Footer = () => {
   const socialLinks = [
     { name: "LinkedIn", icon: Linkedin, url: "https://linkedin.com/in/hariharan4814", color: "hover:bg-[#0077b5] hover:text-white hover:border-[#0077b5]" },
     { name: "GitHub", icon: Github, url: "https://github.com/hariharan4814", color: "hover:bg-foreground hover:text-background hover:border-foreground" },
-    { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/sanjeeev.b/", color: "hover:bg-[#E4405F] hover:text-white hover:border-[#E4405F]" },
     { name: "WhatsApp", icon: MessageCircle, url: "https://wa.me/919940099083", color: "hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" },
   ];
 
