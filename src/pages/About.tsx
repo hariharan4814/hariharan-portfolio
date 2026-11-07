@@ -227,7 +227,7 @@ const About = () => {
               <a href="/HARIHARAN_CV.pdf" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="rounded-2xl gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all">
                   <Download className="mr-2 h-4 w-4" />
-                  Download Résumé
+                  Download Resume
                 </Button>
               </a>
               <a href="https://github.com/hariharan4814" target="_blank" rel="noopener noreferrer">

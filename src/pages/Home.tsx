@@ -168,7 +168,7 @@ const Home = () => {
                 <a href="/HARIHARAN_CV.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                   <Button size="lg" variant="outline" className="w-full h-12 px-6 font-bold rounded-2xl border-border hover:border-primary hover:bg-primary/5 active:scale-95 transition-all">
                     <Download className="mr-2 h-4 w-4" />
-                    Download Résumé
+                    Download Resume
                   </Button>
                 </a>
                 <Link to="/contact" className="w-full sm:w-auto">
