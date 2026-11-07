@@ -22,8 +22,9 @@ const Layout = ({ children }: LayoutProps) => {
 
   const dockItems: DockItemData[] = [
     {
-      icon: <Home className="h-5 w-5" />,
+      icon: <Home className="h-4 w-4" />,
       label: "Home",
+      caption: "Home",
       active: location.pathname === "/",
       onClick: () => {
         navigate("/");
@@ -36,8 +37,9 @@ const Layout = ({ children }: LayoutProps) => {
       ],
     },
     {
-      icon: <User className="h-5 w-5" />,
+      icon: <User className="h-4 w-4" />,
       label: "About",
+      caption: "About",
       active: location.pathname === "/about",
       onClick: () => {
         navigate("/about");
@@ -49,8 +51,9 @@ const Layout = ({ children }: LayoutProps) => {
       ],
     },
     {
-      icon: <Code className="h-5 w-5" />,
+      icon: <Code className="h-4 w-4" />,
       label: "Projects",
+      caption: "Projects",
       active: location.pathname === "/projects",
       badge: 6,
       onClick: () => {
@@ -64,8 +67,9 @@ const Layout = ({ children }: LayoutProps) => {
       ],
     },
     {
-      icon: <Award className="h-5 w-5" />,
+      icon: <Award className="h-4 w-4" />,
       label: "Achievements",
+      caption: "Awards",
       active: location.pathname === "/achievements",
       onClick: () => {
         navigate("/achievements");
@@ -77,8 +81,9 @@ const Layout = ({ children }: LayoutProps) => {
       ],
     },
     {
-      icon: <Mail className="h-5 w-5" />,
+      icon: <Mail className="h-4 w-4" />,
       label: "Contact",
+      caption: "Contact",
       active: location.pathname === "/contact",
       onClick: () => {
         navigate("/contact");
@@ -133,11 +138,11 @@ const Layout = ({ children }: LayoutProps) => {
             items={dockItems}
             position="bottom"
             theme={theme === "dark" ? "dark" : "light"}
-            baseItemSize={44}
-            magnification={66}
-            panelHeight={58}
-            gap={8}
-            roundness={0.6}
+            baseItemSize={48}
+            magnification={62}
+            panelHeight={62}
+            gap={12}
+            roundness={0.65}
             accentColor={theme === "dark" ? "#3b82f6" : "#1e40af"}
             badgeColor={theme === "dark" ? "#f59e0b" : "#d97706"}
             showIndicators={true}

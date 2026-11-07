@@ -118,6 +118,7 @@ export interface DockMenuItem {
 export interface DockItemData {
   icon?: ReactNode;
   label?: string;
+  caption?: string;
   onClick?: () => void;
   className?: string;
   active?: boolean;
@@ -1029,6 +1030,7 @@ export default function Dock({
             aria-haspopup={item.menu?.length ? 'menu' : undefined}
             aria-expanded={item.menu?.length ? openIndex === index : undefined}
             data-open={openIndex === index ? '' : undefined}
+            data-active={item.active ? '' : undefined}
             onPointerDown={event => {
               skipRef.current = -1;
               const current = menuRef.current;
@@ -1061,7 +1063,10 @@ export default function Dock({
             onKeyDown={event => onItemKeyDown(event, index)}
           >
             <span className="dock-tile">
-              <span className="dock-face">{item.icon}</span>
+              <span className="dock-face">
+                <span className="dock-icon">{item.icon}</span>
+                {item.caption && <span className="dock-caption">{item.caption}</span>}
+              </span>
               {showBadges && hasBadge(item.badge) ? (
                 <span className="dock-badge">{item.badge === true ? null : item.badge}</span>
               ) : null}
