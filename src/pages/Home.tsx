@@ -157,24 +157,24 @@ const Home = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.0 }}
-                className="flex flex-col sm:flex-row gap-2.5 w-full pt-2"
+                className="flex flex-col sm:flex-row gap-2 sm:gap-2.5 w-full pt-2"
               >
-                <Link to="/projects" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full h-12 px-6 font-bold rounded-2xl gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all group">
-                    View Projects
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Link to="/projects" className="w-full sm:w-auto flex-1">
+                  <Button size="lg" className="w-full h-9 sm:h-12 px-3.5 sm:px-6 text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all group">
+                    <span>View Projects</span>
+                    <ArrowRight className="ml-1.5 sm:ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform group-hover:translate-x-1" />
                   </Button>
                 </Link>
-                <a href="/HARIHARAN_CV.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                  <Button size="lg" variant="outline" className="w-full h-12 px-6 font-bold rounded-2xl border-border hover:border-primary hover:bg-primary/5 active:scale-95 transition-all">
-                    <Download className="mr-2 h-4 w-4" />
-                    Download Resume
+                <a href="/HARIHARAN_CV.pdf" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex-1">
+                  <Button size="lg" variant="outline" className="w-full h-9 sm:h-12 px-3.5 sm:px-6 text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl border-border hover:border-primary hover:bg-primary/5 active:scale-95 transition-all">
+                    <Download className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <span>Download Resume</span>
                   </Button>
                 </a>
-                <Link to="/contact" className="w-full sm:w-auto">
-                  <Button size="lg" variant="secondary" className="w-full h-12 px-6 font-bold rounded-2xl border border-border/60 hover:border-primary/50 active:scale-95 transition-all">
-                    <Mail className="mr-2 h-4 w-4" />
-                    Contact Me
+                <Link to="/contact" className="w-full sm:w-auto flex-1">
+                  <Button size="lg" variant="secondary" className="w-full h-9 sm:h-12 px-3.5 sm:px-6 text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl border border-border/60 hover:border-primary/50 active:scale-95 transition-all">
+                    <Mail className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <span>Contact Me</span>
                   </Button>
                 </Link>
               </motion.div>

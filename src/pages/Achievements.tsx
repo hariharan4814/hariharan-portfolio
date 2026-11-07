@@ -168,11 +168,11 @@ function CertCard({ cert, index }: { cert: Certification; index: number }) {
             target={cert.certificateUrl && cert.certificateUrl !== "#" ? "_blank" : undefined}
             rel={cert.certificateUrl && cert.certificateUrl !== "#" ? "noopener noreferrer" : undefined}
             onClick={handleViewCertificate}
-            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold text-white gradient-primary shadow-sm hover:shadow-md hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 group/btn"
+            className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 py-1.5 sm:py-2 px-3 sm:px-3.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold text-white gradient-primary shadow-sm hover:shadow-md hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 group/btn"
             aria-label={`View Certificate: ${cert.title}`}
           >
             <span>View Certificate</span>
-            <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+            <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </a>
         </div>
       </div>

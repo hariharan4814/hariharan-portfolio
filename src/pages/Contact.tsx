@@ -188,7 +188,7 @@ const Contact = () => {
                     type="submit"
                     size="lg"
                     disabled={isSending}
-                    className="w-full h-14 text-base font-black rounded-2xl gradient-primary text-white border-0 shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 transition-all group disabled:opacity-70"
+                    className="w-full h-11 sm:h-14 text-sm sm:text-base font-black rounded-xl sm:rounded-2xl gradient-primary text-white border-0 shadow-hard-sm hover:shadow-hard hover:-translate-y-0.5 transition-all group disabled:opacity-70"
                   >
                     {isSending ? (
                       <span className="flex items-center gap-2">

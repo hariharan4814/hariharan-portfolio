@@ -223,16 +223,16 @@ const About = () => {
               intuitive visual design.
             </p>
 
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div className="pt-2 flex flex-wrap gap-2.5 sm:gap-4">
               <a href="/HARIHARAN_CV.pdf" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="rounded-2xl gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all">
-                  <Download className="mr-2 h-4 w-4" />
+                <Button size="lg" className="h-9 sm:h-12 px-3.5 sm:px-6 text-xs sm:text-sm rounded-xl sm:rounded-2xl gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all">
+                  <Download className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   Download Resume
                 </Button>
               </a>
               <a href="https://github.com/hariharan4814" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" variant="outline" className="rounded-2xl border-border hover:border-primary active:scale-95 transition-all">
-                  <Briefcase className="mr-2 h-4 w-4" />
+                <Button size="lg" variant="outline" className="h-9 sm:h-12 px-3.5 sm:px-6 text-xs sm:text-sm rounded-xl sm:rounded-2xl border-border hover:border-primary active:scale-95 transition-all">
+                  <Briefcase className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   GitHub Profile
                 </Button>
               </a>

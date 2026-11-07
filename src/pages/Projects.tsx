@@ -308,7 +308,7 @@ const Projects = () => {
               </p>
               <Button
                 asChild
-                className="rounded-2xl h-12 px-7 font-bold gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all"
+                className="rounded-xl sm:rounded-2xl h-10 sm:h-12 px-4 sm:px-7 text-xs sm:text-base font-bold gradient-primary text-white border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all"
               >
                 <a href="https://github.com/hariharan4814" target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-4 w-4" />
