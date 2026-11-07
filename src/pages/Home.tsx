@@ -89,7 +89,7 @@ const Home = () => {
   const stats = [
     { value: "4+",  label: "Achievements" },
     { value: "6+",  label: "Projects"     },
-    { value: "3+",  label: "Certificates" },
+    { value: "5+",  label: "Certificates" },
   ];
 
   return (

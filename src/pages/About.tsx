@@ -161,8 +161,8 @@ const About = () => {
 
   const stats = [
     { to: 4, suffix: "+", label: "Achievements" },
-    { to: 4, suffix: "+", label: "Projects" },
-    { to: 3, suffix: "+", label: "Certifications" },
+    { to: 6, suffix: "+", label: "Projects" },
+    { to: 5, suffix: "+", label: "Certifications" },
   ];
 
   return (

@@ -1,13 +1,24 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { Trophy, Award, Users, Star, BookOpen, Zap, GraduationCap } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Trophy, Award, Users, Star, Zap, GraduationCap, ExternalLink, Calendar, Clock } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useToast } from "@/hooks/use-toast";
+import { certificationsData, type Certification } from "@/data/certifications";
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface AchievementItem {
+  title: string;
+  organization: string;
+  year: string;
+  icon: React.ComponentType<{ className?: string }>;
+  color: string;
+  note?: string;
+}
+
 /* ---- Achievement card ---- */
-function AchievementCard({ achievement, index }: { achievement: any; index: number }) {
+function AchievementCard({ achievement, index }: { achievement: AchievementItem; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = cardRef.current;
@@ -59,28 +70,118 @@ function AchievementCard({ achievement, index }: { achievement: any; index: numb
 }
 
 /* ---- Cert card ---- */
-function CertCard({ cert, index }: { cert: any; index: number }) {
+function CertCard({ cert, index }: { cert: Certification; index: number }) {
+  const { toast } = useToast();
+  const shouldReduceMotion = useReducedMotion();
+
+  const handleViewCertificate = (e: React.MouseEvent) => {
+    if (!cert.certificateUrl || cert.certificateUrl === "#") {
+      e.preventDefault();
+      toast({
+        title: "Certificate Credential",
+        description: `Official verification link for "${cert.title}" will be updated soon.`,
+      });
+    }
+  };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="group flex items-start gap-4 p-5 rounded-2xl bg-card border border-border shadow-sm inner-glow hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-300"
+      viewport={{ once: true, margin: "-20px" }}
+      transition={{ delay: index * 0.06, duration: 0.45, ease: "easeOut" }}
+      whileHover={
+        shouldReduceMotion
+          ? undefined
+          : {
+              y: -5,
+              scale: 1.01,
+              transition: { duration: 0.25, ease: "easeOut" },
+            }
+      }
+      className="group h-full flex flex-col"
     >
-      <div className={`p-2.5 rounded-xl bg-gradient-to-br ${cert.color} shadow-sm flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
-        <cert.icon className="h-5 w-5 text-white" />
-      </div>
-      <div>
-        <p className="text-sm font-bold text-foreground leading-snug">{cert.title}</p>
-        <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
+      <div className="relative rounded-2xl bg-card border border-border/80 dark:border-border p-5 h-full flex flex-col justify-between overflow-hidden shadow-card inner-glow transition-all duration-300 group-hover:border-primary/40 dark:group-hover:border-primary/50 group-hover:shadow-lg dark:group-hover:shadow-primary/5">
+        {/* Subtle ambient gradient overlay on hover */}
+        <div
+          className={`absolute inset-0 bg-gradient-to-br ${cert.color} opacity-0 group-hover:opacity-[0.035] rounded-2xl transition-opacity duration-300 pointer-events-none`}
+        />
+
+        {/* Top Header Row: Icon + Badge + Date */}
+        <div className="relative z-10 flex items-start justify-between gap-3 mb-3">
+          <div
+            className={`p-2.5 rounded-xl bg-gradient-to-br ${cert.color} shadow-sm flex-shrink-0 text-white transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-2 motion-reduce:transform-none`}
+          >
+            <cert.icon className="h-5 w-5" />
+          </div>
+
+          <div className="flex flex-col items-end gap-1 text-right">
+            {cert.badge && (
+              <span className={`text-[0.6rem] py-0.5 px-2 tracking-tight shadow-sm ${cert.badge.includes("Gold") ? "tag-warm font-bold" : "tag font-semibold"}`}>
+                {cert.badge}
+              </span>
+            )}
+            {cert.completedDate && (
+              <span className="text-[0.65rem] text-muted-foreground font-medium flex items-center gap-1">
+                <Calendar className="h-2.5 w-2.5" />
+                {cert.completedDate}
+              </span>
+            )}
+            {cert.duration && !cert.completedDate && (
+              <span className="text-[0.65rem] text-muted-foreground font-medium flex items-center gap-1">
+                <Clock className="h-2.5 w-2.5" />
+                {cert.duration}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Middle Content */}
+        <div className="relative z-10 flex-1 flex flex-col">
+          <h3 className="text-sm sm:text-base font-bold text-foreground leading-snug group-hover:text-primary transition-colors mb-1">
+            {cert.title}
+          </h3>
+
+          <p className="text-xs font-semibold text-primary/85 dark:text-primary/90 mb-2 flex items-center gap-1.5">
+            <Award className="h-3 w-3 flex-shrink-0" />
+            <span>{cert.issuer}</span>
+          </p>
+
+          <p className="text-xs text-muted-foreground leading-relaxed mb-3 flex-1 line-clamp-2">
+            {cert.description}
+          </p>
+
+          {/* Skill Pills */}
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {cert.skills.map((skill) => (
+              <span key={skill} className="tag text-[0.6rem] py-0.5 px-2 font-medium">
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom Action: View Certificate */}
+        <div className="relative z-10 pt-3 border-t border-border/50 mt-auto">
+          <a
+            href={cert.certificateUrl || "#"}
+            target={cert.certificateUrl && cert.certificateUrl !== "#" ? "_blank" : undefined}
+            rel={cert.certificateUrl && cert.certificateUrl !== "#" ? "noopener noreferrer" : undefined}
+            onClick={handleViewCertificate}
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl text-xs font-bold text-white gradient-primary shadow-sm hover:shadow-md hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 group/btn"
+            aria-label={`View Certificate: ${cert.title}`}
+          >
+            <span>View Certificate</span>
+            <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </a>
+        </div>
       </div>
     </motion.div>
   );
 }
 
 /* ---- Stat card ---- */
-function StatCard({ value, label, icon: Icon, color }: { value: string; label: string; icon: any; color: string }) {
+function StatCard({ value, label, icon: Icon, color }: { value: string; label: string; icon: React.ComponentType<{ className?: string }>; color: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.88 }}
@@ -159,31 +260,10 @@ const Achievements = () => {
     },
   ];
 
-  const certifications = [
-    {
-      title: "Google UX Design",
-      issuer: "Coursera",
-      icon: BookOpen,
-      color: "from-blue-500 to-indigo-600",
-    },
-    {
-      title: "Demystifying Networking",
-      issuer: "NPTEL",
-      icon: BookOpen,
-      color: "from-emerald-400 to-teal-500",
-    },
-    {
-      title: "Designing & Deploying Computer Networks with Bootcamp",
-      issuer: "Internet Society (ISOC)",
-      icon: BookOpen,
-      color: "from-amber-400 to-orange-500",
-    },
-  ];
-
   const stats = [
-    { value: "4", label: "Achievements", icon: Trophy, color: "from-yellow-400 to-orange-500" },
-    { value: "3", label: "Leadership Roles", icon: Zap, color: "from-violet-500 to-indigo-600" },
-    { value: "3+", label: "Courses & Certs", icon: Award, color: "from-emerald-400 to-teal-500" },
+    { value: "4+", label: "Achievements", icon: Trophy, color: "from-yellow-400 to-orange-500" },
+    { value: "3+", label: "Leadership Roles", icon: Zap, color: "from-violet-500 to-indigo-600" },
+    { value: "5+", label: "Courses & Certs", icon: Award, color: "from-emerald-400 to-teal-500" },
   ];
 
   return (
@@ -261,13 +341,16 @@ const Achievements = () => {
 
         {/* Courses & Certifications */}
         <div className="mb-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10 text-center">
             <span className="section-label mb-2 block text-center">Learning</span>
-            <h2 className="headline text-3xl text-center">Courses &amp; Certifications</h2>
+            <h2 className="headline text-3xl sm:text-4xl text-center">Courses &amp; Certifications</h2>
+            <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto mt-2 leading-relaxed">
+              Specialized accreditations, full stack engineering credentials, and academic honors in computer science &amp; networking.
+            </p>
           </motion.div>
-          <div className="grid sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
-            {certifications.map((c, i) => (
-              <CertCard key={i} cert={c} index={i} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+            {certificationsData.map((c, i) => (
+              <CertCard key={c.id} cert={c} index={i} />
             ))}
           </div>
         </div>
