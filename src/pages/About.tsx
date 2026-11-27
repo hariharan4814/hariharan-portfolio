@@ -105,7 +105,7 @@ const About = () => {
       institution: "PSG College of Arts & Science, Coimbatore",
       year: "2025 – 2027",
       status: "Pursuing",
-      score: "87.15%",
+      score: "89.58%",
       scoreNote: "current score, not final",
     },
     {
