@@ -267,29 +267,30 @@ const Achievements = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden>
+    <div className="relative bg-transparent overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div className="gradient-sphere float-1" style={{ width: 450, height: 450, background: "radial-gradient(circle, hsl(250 85% 68%/0.08) 0%, transparent 70%)", top: "-5%", right: "-5%" }} />
         <div className="gradient-sphere float-3" style={{ width: 350, height: 350, background: "radial-gradient(circle, hsl(32 95% 55%/0.07) 0%, transparent 70%)", bottom: "0%", left: "-5%" }} />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 pt-28 pb-20 max-w-6xl">
+      <div className="relative z-10 container mx-auto px-4 py-16 md:py-24 max-w-6xl">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
-          <span className="section-label mb-4 block">Recognition & Leadership</span>
-          <h1 className="headline text-5xl md:text-7xl mb-6">
+          <span className="section-label mb-3 block">Recognition & Leadership</span>
+          <h2 className="headline text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
             Achievements &amp;{" "}
             <span className="text-gradient-warm animate-gradient" style={{ backgroundSize: "200% auto" }}>
               Milestones
             </span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          </h2>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Every milestone marks a step in my journey of growth, learning, and leadership.
           </p>
         </motion.div>

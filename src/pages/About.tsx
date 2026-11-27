@@ -166,30 +166,31 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent" ref={sectionRef}>
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden>
+    <div className="relative bg-transparent overflow-hidden" ref={sectionRef}>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div className="gradient-sphere float-2" style={{ width: 500, height: 500, background: "radial-gradient(circle, hsl(250 85% 68%/0.09) 0%, transparent 70%)", top: "-10%", right: "-10%" }} />
         <div className="gradient-sphere float-3" style={{ width: 400, height: 400, background: "radial-gradient(circle, hsl(32 95% 55%/0.07) 0%, transparent 70%)", bottom: "10%", left: "-8%" }} />
       </div>
 
-      <div className="relative z-10 container mx-auto max-w-6xl px-4 pt-28 pb-20">
+      <div className="relative z-10 container mx-auto max-w-6xl px-4 py-16 md:py-24">
 
         {/* Page header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-16 md:mb-20"
         >
-          <span className="section-label mb-4 block">About Me</span>
-          <h1 className="headline text-5xl md:text-7xl mb-6">
+          <span className="section-label mb-3 block">About Me</span>
+          <h2 className="headline text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
             The{" "}
             <span className="text-gradient-hero animate-gradient" style={{ backgroundSize: "200% auto" }}>
               Story
             </span>{" "}
             Behind the Portfolio
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          </h2>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Developer based in Coimbatore — bridging useful functionality with clear, accessible interfaces.
           </p>
         </motion.div>

@@ -65,30 +65,31 @@ const Contact = () => {
   const inputClass = "bg-background/60 border-border focus:border-primary/60 h-12 rounded-2xl transition-all text-foreground placeholder:text-muted-foreground/50 focus:ring-2 focus:ring-primary/20";
 
   return (
-    <div className="min-h-screen bg-transparent">
+    <div className="relative bg-transparent overflow-hidden">
       {/* Background spheres */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div className="gradient-sphere float-1" style={{ width: 450, height: 450, background: "radial-gradient(circle, hsl(250 85% 68%/0.12) 0%, transparent 70%)", top: "-5%", right: "-5%" }} />
         <div className="gradient-sphere float-3" style={{ width: 380, height: 380, background: "radial-gradient(circle, hsl(32 95% 55%/0.1) 0%, transparent 70%)", bottom: "0%", left: "-8%" }} />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 pt-28 pb-20 max-w-6xl">
+      <div className="relative z-10 container mx-auto px-4 py-16 md:py-24 max-w-6xl">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="section-label mb-4 block">Get in Touch</span>
-          <h1 className="headline text-4xl sm:text-5xl md:text-7xl mb-6">
+          <span className="section-label mb-3 block">Get in Touch</span>
+          <h2 className="headline text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
             Let&apos;s Build{" "}
             <span className="text-gradient-hero animate-gradient" style={{ backgroundSize: "200% auto" }}>
               Something Awesome Together!
             </span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          </h2>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Have a project, internship, or developer opportunity in mind? Get in touch.
           </p>
         </motion.div>

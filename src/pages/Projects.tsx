@@ -178,29 +178,30 @@ const Projects = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-transparent relative">
+    <div className="relative bg-transparent overflow-hidden">
       {/* Background ambient glow */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div className="gradient-sphere float-1" style={{ width: 450, height: 450, background: "radial-gradient(circle, hsl(192 68% 36%/0.12) 0%, transparent 70%)", top: "0%", right: "-5%" }} />
         <div className="gradient-sphere float-2" style={{ width: 350, height: 350, background: "radial-gradient(circle, hsl(172 55% 42%/0.12) 0%, transparent 70%)", bottom: "5%", left: "-5%" }} />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 pt-20 md:pt-28 pb-20 max-w-6xl">
+      <div className="relative z-10 container mx-auto px-4 py-16 md:py-24 max-w-6xl">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
           <span className="section-label mb-2 block">My Portfolio</span>
-          <h1 className="headline text-4xl sm:text-5xl md:text-7xl mb-4 sm:mb-6">
+          <h2 className="headline text-4xl sm:text-5xl md:text-6xl mb-4 sm:mb-6">
             Featured{" "}
             <span className="text-gradient-hero animate-gradient" style={{ backgroundSize: "200% auto" }}>
               Projects
             </span>
-          </h1>
+          </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2">
             Explore my work across Full-Stack applications, Machine Learning systems, and Design
           </p>

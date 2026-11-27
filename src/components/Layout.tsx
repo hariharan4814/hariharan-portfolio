@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import { Home, User, Code, Award, Mail } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,13 +6,15 @@ import BackToTop from "./BackToTop";
 import AnimatedWave from "./lightswind/animated-wave";
 import Dock, { DockItemData } from "./Dock";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useActiveSection } from "@/hooks/use-active-section";
 
-interface LayoutProps { children: ReactNode; }
+interface LayoutProps {
+  children: ReactNode;
+}
 
 const Layout = ({ children }: LayoutProps) => {
-  const location = useLocation();
-  const navigate = useNavigate();
   const { theme } = useTheme();
+  const { activeSection, scrollTo } = useActiveSection();
 
   // 3D wave gradient colors matched to theme (Midnight Navy & Sapphire Blue from shirt)
   const waveColors = theme === "dark"
@@ -25,13 +26,10 @@ const Layout = ({ children }: LayoutProps) => {
       icon: <Home className="h-4 w-4" />,
       label: "Home",
       caption: "Home",
-      active: location.pathname === "/",
-      onClick: () => {
-        navigate("/");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
+      active: activeSection === "home",
+      onClick: () => scrollTo("home"),
       menu: [
-        { label: "Go to Home", onClick: () => navigate("/") },
+        { label: "Go to Home", onClick: () => scrollTo("home") },
         { separator: true },
         { label: "Scroll to Top", onClick: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       ],
@@ -40,28 +38,22 @@ const Layout = ({ children }: LayoutProps) => {
       icon: <User className="h-4 w-4" />,
       label: "About",
       caption: "About",
-      active: location.pathname === "/about",
-      onClick: () => {
-        navigate("/about");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
+      active: activeSection === "about",
+      onClick: () => scrollTo("about"),
       menu: [
-        { label: "My Story", onClick: () => navigate("/about") },
-        { label: "Education & Skills", onClick: () => navigate("/about") },
+        { label: "My Story", onClick: () => scrollTo("about") },
+        { label: "Education & Skills", onClick: () => scrollTo("about") },
       ],
     },
     {
       icon: <Code className="h-4 w-4" />,
       label: "Projects",
       caption: "Projects",
-      active: location.pathname === "/projects",
+      active: activeSection === "projects",
       badge: 6,
-      onClick: () => {
-        navigate("/projects");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
+      onClick: () => scrollTo("projects"),
       menu: [
-        { label: "Featured Projects", onClick: () => navigate("/projects") },
+        { label: "Featured Projects", onClick: () => scrollTo("projects") },
         { separator: true },
         { label: "Explore GitHub", onClick: () => window.open("https://github.com/hariharan4814", "_blank") },
       ],
@@ -70,27 +62,21 @@ const Layout = ({ children }: LayoutProps) => {
       icon: <Award className="h-4 w-4" />,
       label: "Achievements",
       caption: "Awards",
-      active: location.pathname === "/achievements",
-      onClick: () => {
-        navigate("/achievements");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
+      active: activeSection === "achievements",
+      onClick: () => scrollTo("achievements"),
       menu: [
-        { label: "Awards & Honors", onClick: () => navigate("/achievements") },
-        { label: "Certifications", onClick: () => navigate("/achievements") },
+        { label: "Awards & Honors", onClick: () => scrollTo("achievements") },
+        { label: "Certifications", onClick: () => scrollTo("achievements") },
       ],
     },
     {
       icon: <Mail className="h-4 w-4" />,
       label: "Contact",
       caption: "Contact",
-      active: location.pathname === "/contact",
-      onClick: () => {
-        navigate("/contact");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      },
+      active: activeSection === "contact",
+      onClick: () => scrollTo("contact"),
       menu: [
-        { label: "Send a Message", onClick: () => navigate("/contact") },
+        { label: "Send a Message", onClick: () => scrollTo("contact") },
         { separator: true },
         { label: "Email Directly", onClick: () => window.open("mailto:hariharan4814@gmail.com") },
         { label: "Chat on WhatsApp", onClick: () => window.open("https://wa.me/919940099083", "_blank") },

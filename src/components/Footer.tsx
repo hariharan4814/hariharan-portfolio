@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { Linkedin, Github, MessageCircle, ArrowUp, Heart } from "lucide-react";
+import { Linkedin, Github, MessageCircle, ArrowUp } from "lucide-react";
 import { motion } from "framer-motion";
 
 const Footer = () => {
@@ -9,9 +8,11 @@ const Footer = () => {
     { name: "WhatsApp", icon: MessageCircle, url: "https://wa.me/919940099083", color: "hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" },
   ];
 
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.history.pushState) {
+      window.history.pushState(null, "", "#home");
+    }
   };
 
   return (
@@ -29,10 +30,9 @@ const Footer = () => {
         {/* Top row */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-8">
           {/* Brand Link */}
-          <Link
-            to="/"
+          <button
             onClick={scrollToTop}
-            className="flex items-center gap-3 group cursor-pointer transition-transform hover:scale-[1.02]"
+            className="flex items-center gap-3 group cursor-pointer transition-transform hover:scale-[1.02] bg-transparent border-0 p-0 text-left"
             aria-label="Back to home"
           >
             <div className="h-10 w-10 rounded-xl gradient-primary flex items-center justify-center text-white font-black text-sm shadow-hard-sm group-hover:shadow-md transition-shadow">
@@ -44,8 +44,7 @@ const Footer = () => {
               </p>
               <p className="text-xs text-muted-foreground dark:text-zinc-400 font-medium">Developer & Designer</p>
             </div>
-          </Link>
-
+          </button>
 
           {/* Social links */}
           <div className="flex gap-3" role="list" aria-label="Social media links">
@@ -78,7 +77,7 @@ const Footer = () => {
 
           <button
             onClick={scrollToTop}
-            className="text-xs font-semibold text-muted-foreground dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer group"
+            className="text-xs font-semibold text-muted-foreground dark:text-zinc-300 hover:text-primary transition-colors flex items-center gap-1.5 cursor-pointer group bg-transparent border-0"
             aria-label="Scroll back to top"
           >
             <span>Back to top</span>
